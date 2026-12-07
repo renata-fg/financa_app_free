@@ -1,0 +1,26 @@
+@reference "./index.css";
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100svh;
+}
+
+.app-corpo {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+@import "./styles/topbar.css";
+@import "./styles/sidebar.css";
+@import "./styles/layout.css";
+@import "./styles/common.css";
+@import "./styles/graficos.css";
+@import "./styles/historico.css";
+@import "./styles/modais.css";
+@import "./styles/metas.css";
+@import "./styles/pagamentos.css";
+@import "./styles/detalhe.css";
+@import "./styles/categorias.css";

@@ -1,0 +1,32 @@
+# Dados reais da aplicação (banco SQLite, PDFs enviados, backups) — nunca
+# pode ir pro Git. Cobre tanto o diretório inteiro quanto qualquer arquivo de
+# banco solto fora dele, como proteção extra.
+backend/data/
+*.db
+*.db-journal
+*.db.bak*
+*.sqlite
+*.sqlite3
+
+# Ambientes virtuais Python (pode haver mais de um, em locais diferentes)
+.venv/
+venv/
+backend/venv/
+
+# Caches e artefatos de build
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Variáveis de ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+*.log

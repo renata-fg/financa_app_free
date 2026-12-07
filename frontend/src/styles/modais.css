@@ -1,0 +1,1299 @@
+@reference "../index.css";
+
+/* Modal de revisao & Data Grid Limpa */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.modal-conteudo {
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-box, 16px);
+  width: min(1360px, 96vw);
+  height: 92vh;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.modal-cabecalho h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+}
+
+.modal-subtitulo {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.modal-tabela-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.tabela-revisao {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+/* Tooltip flutuante (substitui o `title` nativo do navegador) — renderizado
+   via portal direto no <body> (ver components/ui/Tooltip.jsx), porque um
+   ::after preso ao elemento seria cortado por qualquer ancestral com scroll
+   (overflow: auto), como o wrapper com scroll horizontal desta tabela. */
+.tooltip-flutuante {
+  position: fixed;
+  z-index: 1000;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--text-h);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  max-width: 280px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  animation: tooltip-surgir 0.12s ease;
+}
+
+@keyframes tooltip-surgir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabela-revisao th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--code-bg);
+  color: var(--text-h);
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.tabela-revisao td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.th-conteudo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.th-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 3;
+  touch-action: none;
+}
+
+.th-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 2px;
+  height: 100%;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+
+.th-resize:hover::after,
+.th-resize.redimensionando::after {
+  background: var(--accent);
+}
+
+.tabela-revisao tr:hover {
+  background: var(--accent-bg);
+}
+
+.tabela-revisao td.vazio {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.6;
+  padding: 32px;
+}
+
+/* Nome original da fatura/extrato — mostrado como texto fixo, sem edição;
+   só o apelido (campo ao lado) pode ser alterado na revisão. */
+.descricao-original {
+  display: block;
+  padding: 7px 8px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tabela-revisao input[type="text"],
+.tabela-revisao input[type="date"],
+.tabela-revisao select {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: var(--text-h);
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+/* O <select> fica transparente até o hover (pra se misturar com a linha da
+   tabela), mas em alguns navegadores (Chrome Android) o painel de opções
+   herda esse fundo transparente e fica ilegível em cima do texto das linhas
+   de trás. As opções precisam de um fundo sólido próprio, sempre. */
+.tabela-revisao select option {
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.tabela-revisao input[type="text"]:hover,
+.tabela-revisao input[type="date"]:hover,
+.tabela-revisao select:hover {
+  background: var(--code-bg);
+  border-color: var(--border-color);
+}
+
+.tabela-revisao input[type="text"]:focus,
+.tabela-revisao input[type="date"]:focus,
+.tabela-revisao select:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* SeletorCategoria — substitui o <select> nativo de categoria na revisão,
+   que em alguns navegadores mobile fica feio e sem hover nas opções. */
+.seletor-categoria {
+  position: relative;
+}
+
+.seletor-categoria-botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: var(--text-h);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seletor-categoria-botao:hover {
+  background: var(--code-bg);
+  border-color: var(--border-color);
+}
+
+.seletor-categoria-valor {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seletor-categoria-seta {
+  flex-shrink: 0;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.seletor-categoria-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  min-width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+}
+
+.seletor-categoria-lista {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.seletor-categoria-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-h);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seletor-categoria-item:hover {
+  background: var(--accent-bg);
+}
+
+.seletor-categoria-item-ativo {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.seletor-categoria-item:not(.seletor-categoria-item-ativo) svg {
+  visibility: hidden;
+}
+
+.seletor-categoria-nova {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Sugestão de "isso parece transferência" na revisão de extrato — fica
+   abaixo do seletor de categoria, não substitui a edição manual. */
+.sugestao-transferencia {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 3px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sugestao-transferencia:hover {
+  background: var(--accent);
+  color: var(--color-primary-content);
+}
+
+.seletor-categoria-nova:hover {
+  background: var(--accent-bg);
+}
+
+.campo-valor {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.prefixo-moeda {
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.tabela-revisao .input-valor {
+  width: 105px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.tabela-revisao .input-valor:hover {
+  background: var(--code-bg);
+  border-color: var(--border-color);
+}
+
+.tabela-revisao .input-valor:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.select-tipo {
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.select-tipo-entrada {
+  color: var(--success);
+}
+
+.select-tipo-saida {
+  color: var(--danger);
+}
+
+.select-tipo-pagamento_fatura {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.parcela-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-h);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.parcela-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.parcela-adicionar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tabela-revisao tr:not(:hover) .parcela-adicionar {
+  opacity: 0.4;
+  border-color: transparent;
+}
+
+.parcela-adicionar:hover {
+  background: var(--code-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+  opacity: 1 !important;
+}
+
+.parcela-edicao {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.parcela-edicao-input {
+  width: 32px;
+  padding: 2px 4px;
+  text-align: center;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 12px;
+}
+
+.modal-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.modal-rodape .total-destaque {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+}
+
+.modal-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+/* Dialogo de confirmacao */
+.confirm-dialog {
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-box, var(--radius-lg));
+  width: min(420px, 100%);
+  padding: var(--space-5);
+  box-sizing: border-box;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.confirm-dialog h2 {
+  font-size: var(--text-xl);
+  margin: 0 0 var(--space-2);
+}
+
+.confirm-dialog-mensagem {
+  color: var(--text);
+  font-size: var(--text-md);
+  line-height: 150%;
+}
+
+.confirm-dialog-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.edit-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(460px, 100%);
+}
+
+.edit-dialog-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.edit-dialog-campo input,
+.edit-dialog-campo select,
+.edit-dialog-campo textarea {
+  font-weight: 400;
+  width: 100%;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.campo-local-com-busca {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.campo-local-com-busca-linha {
+  display: flex;
+  gap: 4px;
+}
+
+.campo-local-com-busca-linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo-local-busca-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 6px);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.campo-local-busca-botao:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.busca-local-campo {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--bg, #fff);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.busca-local-resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.busca-local-resultados li button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.busca-local-resultados li button:hover {
+  background: var(--color-base-200, rgba(0, 0, 0, 0.05));
+  color: var(--text-h);
+}
+
+.busca-local-mapa {
+  border-radius: var(--radius-sm, 8px);
+  overflow: hidden;
+}
+
+/* Modal do assistente de perguntas — lista de transações com curtir/descurtir */
+.pergunta-titulo-botao {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pergunta-titulo-botao:hover {
+  text-decoration: underline;
+}
+
+.pergunta-transacoes-lista {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pergunta-transacoes-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.pergunta-transacao-descurtida {
+  opacity: 0.5;
+}
+
+.pergunta-transacao-info {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pergunta-transacao-info span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pergunta-transacao-acoes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pergunta-curtir,
+.pergunta-descurtir {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  opacity: 0.6;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.pergunta-curtir:hover,
+.pergunta-descurtir:hover {
+  opacity: 1;
+}
+
+.pergunta-curtir-ativo {
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 1;
+  background: var(--accent-bg);
+}
+
+.pergunta-descurtir-ativo {
+  border-color: var(--danger);
+  color: var(--danger);
+  opacity: 1;
+  background: var(--accent-bg);
+}
+
+.pergunta-transacao-info {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.pergunta-transacao-apelido-input {
+  flex-basis: 100%;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.pergunta-transacao-apelido-input:disabled {
+  opacity: 0.5;
+}
+
+.pergunta-transacoes-rotulo {
+  margin: 10px 0 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.pergunta-transacoes-lista-leitura li {
+  justify-content: space-between;
+  background: var(--code-bg);
+}
+
+.pergunta-hub-lista {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+/* Modais do assistente de perguntas — maiores que o diálogo padrão, porque
+   têm lista de transações + texto, e no padrão de 420px ficavam apertadas. */
+.pergunta-modal {
+  width: min(600px, 100%);
+}
+
+/* Regras de classificação (Enviar) */
+.regra-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.regra-form-campos {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.regra-form-campos .edit-dialog-campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.regra-lista {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.regra-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.regra-item-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.regra-item-condicao {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.regra-item-resultado {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.regra-item-acoes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+
+.edit-dialog-linha {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.edit-dialog-linha .edit-dialog-campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.edit-dialog .confirm-dialog-acoes {
+  margin-top: var(--space-2);
+}
+
+.nova-meta-dialog {
+  width: min(480px, 100%);
+}
+
+.nova-meta-dialog .tabs {
+  margin-bottom: var(--space-2);
+}
+
+.nova-meta-dica {
+  font-size: var(--text-sm);
+  color: var(--text);
+  margin: 0;
+}
+
+.edit-dialog-aviso {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+}
+
+.nova-meta-smart {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.nova-meta-sugestao-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  background: var(--accent-bg);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nova-meta-sugestao-valores {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nova-meta-sugestao-valor {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nova-meta-sugestao-mensal {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nova-meta-sugestao-detalhe {
+  font-size: var(--text-xs);
+  color: var(--text);
+  line-height: 150%;
+}
+
+.campo-slider-percentual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider-percentual {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.slider-percentual-valor {
+  min-width: 42px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: var(--text-md);
+}
+
+.tipo-botoes {
+  display: flex;
+  gap: 4px;
+}
+
+.tipo-botao {
+  flex: 1;
+  padding: 7px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.tipo-botao-entrada.tipo-botao-ativo {
+  background: color-mix(in oklab, var(--success) 15%, transparent);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.tipo-botao-saida.tipo-botao-ativo {
+  background: color-mix(in oklab, var(--danger) 15%, transparent);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tipo-botao-neutro.tipo-botao-ativo {
+  background: var(--code-bg);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.grupo-botao-essencial.tipo-botao-ativo {
+  background: color-mix(in oklab, var(--info) 15%, transparent);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.grupo-botao-estilo_vida.tipo-botao-ativo {
+  background: color-mix(in oklab, var(--warning) 15%, transparent);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.grupo-botao-poupanca.tipo-botao-ativo {
+  background: color-mix(in oklab, var(--success) 15%, transparent);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* Modal de classificar categorias */
+.classificar-categorias-dialog {
+  width: min(560px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.classificar-categorias-lista {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: var(--space-2) 0;
+}
+
+.classificar-categorias-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.classificar-categorias-nome {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: var(--text-sm);
+}
+
+.classificar-categorias-linha .tipo-botoes {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.classificar-categorias-linha .tipo-botao {
+  white-space: nowrap;
+}
+
+.parcela-edicao-rotulo {
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.8;
+  margin-right: 4px;
+}
+
+.tabela-revisao tr.linha-neutra,
+.tabela-transacoes tr.linha-neutra {
+  background: var(--code-bg);
+}
+
+.tabela-revisao tr.linha-neutra td,
+.tabela-transacoes tr.linha-neutra td {
+  opacity: 0.8;
+}
+
+.nova-categoria-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.nova-categoria-form input[type="text"] {
+  width: 100%;
+}
+
+.erro-categoria {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  margin-top: 2px;
+  z-index: 1;
+}
+
+.arquivo-nome-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arquivo-nome-editavel {
+  cursor: pointer;
+}
+
+.arquivo-nome-original {
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.arquivo-nome-lapis {
+  opacity: 0.5;
+  font-size: 12px;
+}
+
+.arquivo-nome-editavel:hover .arquivo-nome-lapis {
+  opacity: 1;
+}
+
+.parcela-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tabela-wrapper {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.tabela-transacoes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.tabela-transacoes th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--code-bg);
+  color: var(--text-h);
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tabela-transacoes td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.tabela-transacoes td.vazio {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.valor-positivo {
+  color: var(--success);
+}
+
+.valor-negativo {
+  color: var(--danger);
+}
+
+/* Escolher tipo (fatura/extrato) */
+.escolher-tipo-dialog {
+  width: min(480px, 100%);
+}
+
+.escolher-tipo-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.escolher-tipo-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-5) var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-box, 12px);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.escolher-tipo-opcao:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.escolher-tipo-opcao span:first-of-type {
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.escolher-tipo-descricao {
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.confirm-dialog-acoes-tres {
+  justify-content: space-between;
+}
+
+/* Linha de ação de remover dentro da tabela de revisão */
+.linha-remover {
+  color: var(--text);
+  opacity: 0.4;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.linha-remover:hover {
+  opacity: 1;
+  color: var(--danger);
+  background: var(--code-bg);
+}
+
+/* Edicao em massa (Historico) */
+.edicao-massa-dialog {
+  width: min(460px, 100%);
+}
+
+.edicao-massa-campo {
+  margin-top: var(--space-3);
+}
+
+.edicao-massa-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.edicao-massa-controle {
+  margin-top: 8px;
+  margin-left: 24px;
+}
+
+.edicao-massa-controle select,
+.edicao-massa-controle input[type="text"] {
+  width: 100%;
+}
+
+.campo-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 13px;
+}
+
+.edicao-massa-campo > input[type="text"],
+.edicao-massa-campo > select {
+  width: 100%;
+}
+
+/* Modal do padrão de possível recorrência (US-26) */
+.padrao-recorrencia-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.badge-recorrencia {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.badge-recorrencia-alta {
+  background: color-mix(in oklab, var(--success) 15%, transparent);
+  color: var(--success);
+}
+
+.badge-recorrencia-media {
+  background: color-mix(in oklab, var(--warning) 15%, transparent);
+  color: var(--warning);
+}
+
+.padrao-recorrencia-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.padrao-recorrencia-lista li {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--text-h);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.padrao-recorrencia-lista li:last-child {
+  border-bottom: none;
+}
+

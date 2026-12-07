@@ -1,0 +1,288 @@
+@reference "../index.css";
+
+/* Estado generico */
+.estado-info {
+  color: var(--text);
+  text-align: left;
+  margin-top: 8px;
+}
+
+/* Empty states ilustrados */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+  margin: var(--space-4) 0;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-xl);
+  background: var(--code-bg);
+}
+
+.empty-state svg {
+  margin-bottom: var(--space-2);
+}
+
+.empty-state-titulo {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.empty-state-descricao {
+  font-size: var(--text-base);
+  color: var(--text);
+  max-width: 360px;
+  margin: var(--space-1) 0 0;
+  line-height: 150%;
+}
+
+.empty-state-acao {
+  margin-top: var(--space-4);
+}
+
+/* DateRangePicker */
+.date-range-picker {
+  position: relative;
+}
+
+.date-range-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  display: flex;
+  align-items: stretch;
+}
+
+.date-range-atalhos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 8px 4px 0;
+  margin-right: 8px;
+  border-right: 1px solid var(--border-color);
+  min-width: 128px;
+}
+
+.date-range-atalho {
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-h);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.date-range-atalho:hover {
+  background: var(--accent-bg);
+}
+
+.date-range-atalho-limpar {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text);
+}
+
+.date-range-popover .rdp {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: var(--accent-bg);
+  --rdp-font-family: var(--sans);
+  margin: 0;
+  color: var(--text-h);
+}
+
+.date-range-popover .rdp-day_button:hover {
+  background: var(--accent-bg);
+}
+
+/* FiltroMultiSelect — mesmo padrão visual do DateRangePicker, mas com checkboxes */
+.filtro-multi-select {
+  position: relative;
+}
+
+.filtro-multi-select-botao {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--color-base-300);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.filtro-multi-select-botao:hover {
+  border-color: var(--text);
+}
+
+.filtro-multi-select-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  min-width: 180px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.filtro-multi-select-opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-h);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filtro-multi-select-opcao:hover {
+  background: var(--accent-bg);
+}
+
+.filtro-multi-select-opcao input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.filtro-multi-select-limpar {
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 0 0 6px 6px;
+}
+
+.filtro-multi-select-limpar:hover {
+  color: var(--text-h);
+}
+
+/* SeletorColunas — mesmo padrão visual do FiltroMultiSelect, mas abre pra
+   cima (fica embaixo da paginação, perto do fim da página). */
+.seletor-colunas {
+  position: relative;
+}
+
+.seletor-colunas-botao {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--color-base-300);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.seletor-colunas-botao:hover {
+  border-color: var(--text);
+  color: var(--text-h);
+}
+
+.seletor-colunas-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.seletor-colunas-opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-h);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seletor-colunas-opcao:hover {
+  background: var(--accent-bg);
+}
+
+.seletor-colunas-opcao input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.seletor-colunas-limpar {
+  margin-top: 4px;
+  padding: 7px 8px;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.seletor-colunas-limpar:hover {
+  color: var(--text-h);
+}
+
+.seletor-colunas-rodape {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Sub-abas */
+.acoes-linha {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.dados-enviados {
+  margin-top: 4px;
+}
+

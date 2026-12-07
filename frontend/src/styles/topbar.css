@@ -1,0 +1,75 @@
+@reference "../index.css";
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 var(--space-5);
+  box-sizing: border-box;
+  background: var(--code-bg-topbar);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topbar-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.topbar-logo {
+  display: flex;
+  line-height: 1;
+}
+
+.topbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.topbar-acoes-divisor {
+  width: 1px;
+  height: 22px;
+  background: var(--border-color);
+}
+
+/* Alternador de tema em formato de radio (sol/lua) */
+.theme-toggle-radio {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-color);
+}
+
+.theme-toggle-opcao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.theme-toggle-opcao:hover {
+  opacity: 0.8;
+}
+
+.theme-toggle-opcao.ativo {
+  background: var(--accent-bg);
+  color: var(--accent);
+  opacity: 1;
+}

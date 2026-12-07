@@ -1,0 +1,253 @@
+@reference "../index.css";
+
+.filtro-por-pagina {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.filtro-por-pagina select {
+  display: flex;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 24px 0 12px;
+  font-size: 12.5px;
+  width: auto;
+}
+
+.filtros-icone {
+  color: var(--text);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.filtros-limpar {
+  margin-left: 4px;
+}
+
+.filtros-pilulas > * {
+  flex-shrink: 0;
+}
+
+/* Filtros compactos em formato de pílula — bem menores que o padrão do app. */
+.historico-page .filtros select {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 24px 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-h);
+  border-color: var(--color-base-300);
+  width: auto;
+}
+.historico-page .filtros button {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 24px 0 12px;
+  font-size: 12.5px;
+  color: var(--text-h);
+}
+
+.historico-page .filtros .date-range-picker button {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.historico-page .filtro-por-pagina select {
+  font-weight: 500;
+  color: var(--text-h);
+  border-color: var(--color-base-300);
+}
+
+/* Explorar / Busca */
+.campo-busca {
+  position: relative;
+  flex: 0 1 220px;
+  transition: flex-basis 0.18s ease;
+}
+
+.campo-busca:focus-within {
+  flex-basis: 360px;
+}
+
+.campo-busca-icone {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.input-busca {
+  width: 100%;
+  padding-left: 34px;
+}
+
+.filtro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.total-filtrado {
+  margin: 0 0 var(--space-3);
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+
+/* Seleção em massa */
+.total-filtrado-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.selecao-massa-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-3);
+  font-size: 13px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.col-checkbox {
+  width: 36px;
+  text-align: center;
+}
+
+.col-checkbox input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.celula-vazia {
+  color: var(--text);
+  opacity: 0.4;
+}
+
+/* Badge "possível recorrência" (US-26) — nunca afirma que é assinatura, só
+   sinaliza o padrão e abre a lista de transações que o compõem. */
+.badge-recorrencia-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.badge-recorrencia-tag:hover {
+  background: var(--accent-bg);
+}
+
+/* --- Componente FiltroSelect (Seleção única) --- */
+/* --- Componente FiltroSelect (Seleção única) --- */
+.filtro-select-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+}
+
+.filtro-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 13px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filtro-select-item:hover {
+  background: var(--color-base-200, rgba(0, 0, 0, 0.05));
+  color: var(--text-h);
+}
+
+.filtro-select-item.selecionado {
+  font-weight: 600;
+  color: var(--color-primary, #2563eb);
+}
+
+/* Realce visual para quando o filtro tiver uma opção ativa */
+.filtro-multi-select-botao.filtro-ativo {
+  border-color: var(--color-primary, #2563eb);
+  color: var(--color-primary, #2563eb);
+  font-weight: 600;
+}
+
+/* Realce visual para quando o filtro tiver uma opção ativa */
+.filtro-multi-select-botao.filtro-ativo {
+  border-color: var(--color-primary, #2563eb);
+  color: var(--color-primary, #2563eb);
+  font-weight: 600;
+}
+
+/* Aba Mapa */
+.mapa-transacoes {
+  margin-top: var(--space-2);
+}
+
+.mapa-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  max-width: 220px;
+}
+
+.mapa-popup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mapa-popup li button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary, #2563eb);
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.mapa-popup li button:hover {
+  text-decoration: underline;
+}
+
+.mapa-popup-mais {
+  opacity: 0.6;
+  font-size: 11px;
+}
+

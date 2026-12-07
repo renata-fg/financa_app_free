@@ -1,0 +1,225 @@
+@reference "../index.css";
+
+/* Seletor de mês (anterior / atual em destaque / próximo / mês atual / calendário) */
+.mes-seletor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mes-seletor-atual {
+  min-width: 150px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* Popover de calendário do SeletorMes — mesmo padrão visual (.date-range-popover)
+   do seletor de período usado no Histórico/Gráficos, só que com um grid de
+   meses em vez de um calendário dia a dia. */
+.mes-seletor-popover {
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+}
+
+.mes-seletor-ano-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.mes-seletor-ano-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-h);
+  min-width: 48px;
+  text-align: center;
+}
+
+.mes-seletor-grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.mes-seletor-grade-item {
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-h);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mes-seletor-grade-item:hover {
+  background: var(--accent-bg);
+}
+
+.mes-seletor-grade-item-ativo {
+  background: var(--accent);
+  color: var(--color-primary-content);
+  font-weight: 600;
+}
+
+
+/* Pagamentos mensais */
+.tabela-pagamentos-wrapper {
+  margin-top: 20px;
+}
+
+.tabela-pagamentos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela-pagamentos th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--code-bg);
+  color: var(--text-h);
+  padding: 14px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela-pagamentos td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.tabela-pagamentos td.vazio {
+  text-align: center;
+  color: var(--text);
+  opacity: 0.6;
+  padding: 20px;
+}
+
+.tabela-pagamentos input[type="text"],
+.tabela-pagamentos select {
+  width: 100%;
+  min-width: 140px;
+}
+
+.tabela-pagamentos .input-valor {
+  width: 110px;
+}
+
+.sugestao-extrato {
+  display: block;
+  margin-top: 4px;
+  padding: 1px 0;
+  border: none;
+  background: none;
+  font-size: 11px;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Card "Recebido" editável — funde o campo de entrada com o KPI, em vez de
+   duplicar o mesmo valor em dois lugares diferentes da tela. */
+.kpi-editavel {
+  gap: 2px;
+}
+
+.kpi-editavel .campo-valor {
+  justify-content: flex-start;
+}
+
+.kpi-valor-input {
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-valor-input {
+  cursor: text;
+  border-bottom: 1px dashed transparent;
+}
+
+.kpi-valor-input:hover {
+  border-bottom-color: var(--border-color);
+}
+
+.kpi-valor-input:focus {
+  outline: none;
+  border-bottom-color: var(--success);
+}
+
+.kpi-editavel .prefixo-moeda {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--success);
+  opacity: 1;
+}
+
+.sugestao-extrato:hover {
+  text-decoration: underline;
+}
+
+.celula-pago {
+  text-align: center;
+}
+
+.celula-pago input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+.linha-paga td {
+  opacity: 0.55;
+}
+
+.linha-paga input,
+.linha-paga select {
+  text-decoration: line-through;
+}
+
+.tabela-pagamentos tfoot td {
+  border-top: 2px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-h);
+  padding-top: 12px;
+}
+
+.total-pago {
+  font-weight: 400;
+  color: var(--text);
+  text-align: right;
+}
+
+.form-novo-gasto {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--code-bg);
+  flex-wrap: wrap;
+}
+
+.form-novo-gasto input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+

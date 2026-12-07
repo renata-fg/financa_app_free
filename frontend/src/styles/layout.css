@@ -1,0 +1,304 @@
+@reference "../index.css";
+
+/* Conteudo Principal */
+.conteudo {
+  flex: 1;
+  padding: 32px 40px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .conteudo {
+    padding: 20px;
+  }
+}
+
+.conteudo h1 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.subtitulo {
+  color: var(--text);
+  font-size: var(--text-md);
+  margin-bottom: var(--space-4);
+  max-width: 640px;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.upload-card {
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  background: var(--color-base-100);
+  padding: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.upload-card h3 {
+  margin: 0 0 4px;
+  color: var(--text-h);
+  font-size: 18px;
+}
+
+.upload-card-descricao {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dropzone:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.secao-titulo {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.erro-msg {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 13px;
+  text-align: left;
+}
+
+.processar-area {
+  margin-top: 32px;
+  text-align: left;
+}
+
+.resultado-processamento {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  font-size: 14px;
+  text-align: left;
+}
+
+.resultado-processamento p {
+  margin: 4px 0;
+}
+
+.erros-lista {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--danger);
+}
+
+/* Faturas e Extratos — cabecalho da lista com botao de enviar */
+.enviar-page-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.enviar-page-topo h1 {
+  margin-bottom: 4px;
+}
+
+.enviar-page-topo .subtitulo {
+  margin-bottom: 0;
+}
+
+.enviar-page-acoes {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Tela de revisao: topo + tabela (rola internamente) + rodape fixos, pra não
+   depender de sticky/scroll da página inteira — mesmo padrão já usado no
+   modal cheio de antes (ver .modal-tabela-wrapper / .modal-rodape). */
+.revisao-arquivo-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Breadcrumb + voltar, no topo das telas de upload/revisao */
+.revisao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.revisao-breadcrumb-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-md);
+  min-width: 0;
+}
+
+.breadcrumb-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.breadcrumb-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.breadcrumb-separador {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.breadcrumb-atual {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumb-atual button {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: var(--text);
+  opacity: 0.5;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.breadcrumb-atual button:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.breadcrumb-edicao {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.breadcrumb-edicao input {
+  font-weight: 700;
+  font-size: var(--text-md);
+}
+
+.breadcrumb-edicao button {
+  background: none;
+  border: none;
+  color: var(--success);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+.revisao-busca {
+  max-width: 280px;
+  flex-shrink: 0;
+}
+
+.revisao-tabela-wrapper {
+  margin-bottom: var(--space-3);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.revisao-adicionar {
+  margin-bottom: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Dropzone unica, liberada so depois de escolher fatura/extrato */
+.dropzone-grande {
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 24px auto 0;
+}
+
+.dropzone-icone {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.dropzone-desabilitada {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+
+/* Ícone com badge de contagem no canto (ex: sugestões de economia, perguntas
+   pendentes) — o botão precisa ser do tamanho exato do ícone (sem padding
+   nem fundo), pra o badge encostar nele de verdade, em vez de ficar preso no
+   canto de uma caixa invisível maior do que o ícone. */
+.icone-contador-botao {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.icone-contador-botao:hover {
+  color: var(--accent);
+}
+
+.icone-contador-wrapper {
+  align-self: center;
+}
+
+/* Puxa o badge pra cima do ícone (sobrepondo o canto), em vez do espaçamento
+   padrão do indicator do daisyUI — mais parecido com um badge de notificação. */
+.icone-contador-wrapper .indicator-item {
+  top: -4px;
+  right: -4px;
+}

@@ -1,0 +1,145 @@
+@reference "../index.css";
+
+/* Detalhes da transacao */
+.detalhe-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.detalhe-acoes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.detalhe-titulo {
+  margin: 0 0 2px;
+}
+
+.detalhe-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 860px) {
+  .detalhe-colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detalhe-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detalhe-lista {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detalhe-lista > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detalhe-lista > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detalhe-lista dt {
+  color: var(--text);
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+
+.detalhe-lista dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.detalhe-nota {
+  font-weight: 400;
+  font-size: var(--text-xs);
+  color: var(--text);
+  opacity: 0.75;
+}
+
+.detalhe-capitalizar {
+  text-transform: capitalize;
+}
+
+/* Histórico de notas — tabela na coluna direita do detalhe, mesmo padrão
+   visual da tabela-relacionadas (Histórico com esse nome). */
+.tabela-notas-texto {
+  font-style: italic;
+  font-size: var(--text-xs);
+  white-space: normal;
+  max-width: 320px;
+}
+
+.nota-adicionar-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nota-adicionar-form textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.detalhe-mapa {
+  margin-top: var(--space-3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tabela-relacionadas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-relacionadas th {
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tabela-relacionadas td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tabela-relacionadas-linha {
+  cursor: pointer;
+}
+
+.tabela-relacionadas-linha:hover {
+  background: var(--code-bg);
+}
+
+.tabela-relacionadas-seta {
+  color: var(--accent);
+  text-align: right;
+}

@@ -1,0 +1,502 @@
+@reference "../index.css";
+
+/* =========================================================
+   Graficos - Dashboard SaaS One-Pager (2 Colunas Estritas)
+   ========================================================= */
+
+.graficos-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.graficos-page h1,
+.graficos-page .titulo-painel {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 !important;
+}
+
+/* Painel de Filtros Compacto */
+.painel-filtros-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filtros select,
+.filtros .date-range-picker button,
+.filtros button {
+  font-size: 12px;
+  padding: 6px 10px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.filtros-ativos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 4px;
+}
+
+.chip-limpar-tudo {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.chip-limpar-tudo:hover {
+  color: var(--text-h);
+}
+
+/* KPIs em linha unica compacta */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpi-card {
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  background: var(--color-base-100);
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--text);
+}
+
+.kpi-valor {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-positivo {
+  color: var(--success);
+}
+
+.kpi-negativo {
+  color: var(--danger);
+}
+
+/* Cards de Insight compactos */
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.insight-card {
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  border-left: 3px solid var(--warning);
+  padding: 6px 12px;
+  background: var(--code-bg);
+}
+
+.insight-icone {
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  color: var(--warning);
+}
+
+.insight-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  min-width: 0;
+}
+
+.insight-rotulo {
+  font-size: 9px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.insight-valor {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.insight-detalhe {
+  font-size: 11px;
+  color: var(--text);
+}
+
+.grafico-subtitulo {
+  font-size: 11px;
+  color: var(--text);
+  margin: 0 0 6px;
+  text-align: left;
+}
+
+/* Grid Travado de 2 Colunas */
+.graficos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .graficos-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.grafico-card,
+.grafico-card-item > div {
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  background: var(--color-base-100);
+  padding: 10px 14px !important;
+  text-align: left;
+  box-sizing: border-box;
+  margin: 0 !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.grafico-card h3,
+.grafico-card-item h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.card-cabecalho-inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.grafico-tipo-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.card-sub-nota {
+  font-size: 10px;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.card-meta-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* =========================================================
+   Distribuicao 50-30-20 (Ajustado para caber em meia coluna)
+   ========================================================= */
+
+.distribuicao-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* gap: var(--space-2); */
+  margin-bottom: 4px;
+}
+
+/* Esse card não tem conteúdo suficiente pra acompanhar a altura dos outros
+   cards do grid sem sobrar um vão vazio embaixo — por isso fica sozinho,
+   ocupando a largura toda, do tamanho do próprio conteúdo, em vez de
+   dividir uma linha do grid com um card bem mais alto. */
+.grafico-card-auto {
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.distribuicao-cabecalho h3 {
+  margin: 0 0 1px;
+  font-size: 13px;
+}
+
+.distribuicao-cabecalho .grafico-subtitulo {
+  margin: 0;
+  font-size: 10px;
+}
+
+.distribuicao-barra-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.distribuicao-barra-rotulo {
+  width: 90px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.distribuicao-barra {
+  flex: 1;
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.distribuicao-barra-segmento {
+  height: 100%;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.distribuicao-legenda {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+
+.distribuicao-legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text);
+}
+
+.distribuicao-legenda-cor {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.distribuicao-recomendacao {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  border: 1px dashed var(--accent);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.distribuicao-recomendacao p {
+  margin: 0;
+}
+
+/* =========================================================
+   Radar de gastos repetidos (Ajustado para meia coluna)
+   ========================================================= */
+
+.radar-formiguinha-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.radar-formiguinha-linha {
+  display: grid;
+  grid-template-columns: 20px 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+}
+
+.radar-formiguinha-linha:last-child {
+  border-bottom: none;
+}
+
+.radar-formiguinha-posicao {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.radar-formiguinha-nome {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-formiguinha-qtd {
+  font-size: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.radar-formiguinha-ticket {
+  font-size: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.radar-formiguinha-total {
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+  min-width: 65px;
+  text-align: right;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .radar-formiguinha-linha {
+    grid-template-columns: 20px 1fr;
+    row-gap: 1px;
+  }
+
+  .radar-formiguinha-qtd,
+  .radar-formiguinha-ticket,
+  .radar-formiguinha-total {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   Sugestões de economia (US-25)
+   ========================================================= */
+
+.sugestoes-economia .card-cabecalho-inline h3 {
+  display: flex;
+  align-items: center;
+}
+
+.sugestoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sugestao-card {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--code-bg);
+}
+
+.sugestao-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sugestao-titulo {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.sugestao-dispensar {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 999px;
+}
+
+.sugestao-dispensar:hover {
+  opacity: 1;
+  background: var(--border-color);
+}
+
+.sugestao-explicacao {
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.sugestao-estimativa {
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--text-h);
+}
+
+.sugestao-estimativa-nota {
+  color: var(--text);
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+.sugestao-evidencias {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.sugestao-evidencias summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.sugestao-evidencias ul {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  color: var(--text);
+}
+
+.sugestao-evidencias li {
+  margin-bottom: 2px;
+}
+
