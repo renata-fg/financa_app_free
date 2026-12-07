@@ -48,3 +48,20 @@ export function somarMeses(mesIso, delta) {
   const novoMes = (totalMeses % 12) + 1;
   return `${novoAno}-${String(novoMes).padStart(2, "0")}`;
 }
+
+function dataParaIso(date) {
+  const ano = date.getFullYear();
+  const mes = String(date.getMonth() + 1).padStart(2, "0");
+  const dia = String(date.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+// Intervalo "últimos 30 dias" (hoje inclusive) em ISO — usado como período
+// padrão de telas que precisam de um recorte recente em vez de "tudo".
+export function ultimos30Dias() {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const inicio = new Date(hoje);
+  inicio.setDate(inicio.getDate() - 29);
+  return { dataInicio: dataParaIso(inicio), dataFim: dataParaIso(hoje) };
+}

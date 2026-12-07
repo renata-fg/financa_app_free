@@ -52,7 +52,9 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  z-index: 20;
+  /* Leaflet usa z-index até 1000 nos seus próprios controles (zoom, etc) —
+     sem isso o mapa logo abaixo "vaza" por cima do calendário aberto. */
+  z-index: 1100;
   background: var(--bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -137,7 +139,7 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  z-index: 20;
+  z-index: 1100;
   background: var(--bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -220,7 +222,7 @@
   position: absolute;
   bottom: calc(100% + 8px);
   left: 0;
-  z-index: 20;
+  z-index: 1100;
   background: var(--bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;

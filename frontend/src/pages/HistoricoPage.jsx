@@ -11,12 +11,13 @@ import {
   adicionarNota,
   removerNota,
 } from "../api";
-import { formatMoeda } from "../utils/format";
+import { formatMoeda, ultimos30Dias } from "../utils/format";
 import EmptyState from "../components/ui/EmptyState";
 import ConfirmDialog from "../components/ui/ConfirmDialog";
 import EditarTransacaoModal from "../components/modais/EditarTransacaoModal";
 import EdicaoEmMassaModal from "../components/modais/EdicaoEmMassaModal";
 import FiltrosHistorico from "../components/historico/FiltrosHistorico";
+import FiltrosMapa from "../components/historico/FiltrosMapa";
 import TabelaTransacoes, { COLUNAS } from "../components/historico/TabelaTransacoes";
 import MapaTransacoes from "../components/historico/MapaTransacoes";
 import Tabs from "../components/ui/Tabs";
@@ -46,6 +47,13 @@ export default function HistoricoPage() {
   const [erroMassa, setErroMassa] = useState(null);
 
   const f = useHistoricoFiltros(transacoes);
+  // A aba Mapa tem seu próprio filtro, independente da Lista — e começa
+  // recortado nos últimos 30 dias em vez de mostrar tudo de uma vez.
+  const periodoPadraoMapa = useMemo(() => {
+    const { dataInicio, dataFim } = ultimos30Dias();
+    return { dataInicioPadrao: dataInicio, dataFimPadrao: dataFim };
+  }, []);
+  const fMapa = useHistoricoFiltros(transacoes, periodoPadraoMapa);
   const colunasHook = useColunasVisiveis(COLUNAS.map((c) => c.chave));
 
   const recorrenciaPorTransacaoId = useMemo(() => {
@@ -270,7 +278,10 @@ export default function HistoricoPage() {
       />
 
       {aba === "mapa" ? (
-        <MapaTransacoes transacoes={transacoes} onAbrirDetalhe={abrirDetalhe} />
+        <>
+          <FiltrosMapa f={fMapa} />
+          <MapaTransacoes transacoes={fMapa.filtradas} onAbrirDetalhe={abrirDetalhe} carregando={carregando} />
+        </>
       ) : (
         <>
           <FiltrosHistorico

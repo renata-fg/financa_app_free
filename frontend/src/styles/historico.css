@@ -215,6 +215,37 @@
   margin-top: var(--space-2);
 }
 
+.mapa-botao-minha-localizacao {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.mapa-botao-minha-localizacao:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.mapa-botao-minha-localizacao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.mapa-botao-localizacao-girando {
+  animation: mapa-spinner-girar 1s linear infinite;
+}
+
 .mapa-popup {
   display: flex;
   flex-direction: column;
@@ -249,5 +280,27 @@
 .mapa-popup-mais {
   opacity: 0.6;
   font-size: 11px;
+}
+
+.mapa-carregando-mais {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mapa-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: mapa-spinner-girar 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes mapa-spinner-girar {
+  to {
+    transform: rotate(360deg);
+  }
 }
 

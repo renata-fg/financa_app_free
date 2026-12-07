@@ -50,7 +50,7 @@ beforeEach(() => {
 describe("HistoricoPage", () => {
   it("mostra as transações carregadas da API", async () => {
     renderComRouter(<HistoricoPage />);
-    expect(screen.getByText("Carregando...")).toBeInTheDocument();
+    expect(screen.getByText("Carregando transações...")).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText("Mercado ABC")).toBeInTheDocument();
