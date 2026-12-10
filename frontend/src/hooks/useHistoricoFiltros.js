@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 
-export function useHistoricoFiltros(transacoes) {
+export function useHistoricoFiltros(transacoes, opcoes = {}) {
+  const { dataInicioPadrao = "", dataFimPadrao = "" } = opcoes;
+
   const [busca, setBusca] = useState("");
   const [origemFiltro, setOrigemFiltro] = useState("todas");
   const [categoriasFiltro, setCategoriasFiltro] = useState(() => new Set());
   const [tiposFiltro, setTiposFiltro] = useState(() => new Set());
   const [parcelaFiltro, setParcelaFiltro] = useState("todas");
-  const [dataInicio, setDataInicio] = useState("");
-  const [dataFim, setDataFim] = useState("");
+  const [dataInicio, setDataInicio] = useState(dataInicioPadrao);
+  const [dataFim, setDataFim] = useState(dataFimPadrao);
   const [ordenacao, setOrdenacao] = useState({ coluna: "data_iso", asc: false });
 
   const [porPagina, setPorPagina] = useState(50);

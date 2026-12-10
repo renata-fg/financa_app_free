@@ -13,9 +13,17 @@ function textoLocalDe(t) {
   return null;
 }
 
+// O mapa é sobre "onde eu fui e gastei dinheiro" — entradas e o pagamento da
+// própria fatura (neutro, não é gasto de verdade) não contam como lugar
+// visitado pra esse fim.
+function ehGasto(t) {
+  return (t.valor ?? 0) < 0 && t.tipo !== "pagamento_fatura";
+}
+
 function agruparPorLocal(transacoes) {
   const grupos = new Map();
   for (const t of transacoes) {
+    if (!ehGasto(t)) continue;
     const texto = textoLocalDe(t);
     if (!texto) continue;
     const chave = texto.toLowerCase();
@@ -89,16 +97,26 @@ function useGeocodificarEmLote(chaves) {
   return coords;
 }
 
-export default function MapaTransacoes({ transacoes, onAbrirDetalhe }) {
+export default function MapaTransacoes({ transacoes, onAbrirDetalhe, carregando = false }) {
   const grupos = agruparPorLocal(transacoes);
   const coords = useGeocodificarEmLote(grupos.map((g) => ({ chave: g.chave, texto: g.texto })));
+
+  if (carregando) {
+    return (
+      <EmptyState
+        variant="transaction"
+        title="Carregando transações..."
+        description="Buscando os gastos do período selecionado na base unificada."
+      />
+    );
+  }
 
   if (grupos.length === 0) {
     return (
       <EmptyState
         variant="upload"
         title="Nenhum local identificado"
-        description="Adicione um local às transações (na edição) ou aguarde o palpite automático a partir da descrição pra elas aparecerem aqui."
+        description="Nenhum gasto com local informado no período e filtros selecionados. Ajuste o período acima ou adicione um local a alguma transação na edição."
       />
     );
   }
@@ -114,39 +132,47 @@ export default function MapaTransacoes({ transacoes, onAbrirDetalhe }) {
 
   const aindaBuscando = grupos.some((g) => !(g.chave in coords));
 
+  if (marcadores.length === 0) {
+    return (
+      <EmptyState
+        variant="transaction"
+        title="Localizando os endereços..."
+        description="Buscando a posição de cada local no mapa (um de cada vez, pra não sobrecarregar o serviço de geocodificação). Isso pode levar alguns segundos na primeira vez."
+      />
+    );
+  }
+
   return (
     <div className="mapa-transacoes">
       {aindaBuscando && (
-        <p className="nova-meta-dica">Localizando os endereços no mapa, aguarde...</p>
+        <p className="nova-meta-dica mapa-carregando-mais">
+          <span className="mapa-spinner" aria-hidden="true" /> Localizando mais endereços...
+        </p>
       )}
-      {marcadores.length > 0 ? (
-        <MapaMultiplo
-          altura={480}
-          marcadores={marcadores}
-          renderPopup={(m) => (
-            <div className="mapa-popup">
-              <strong>{m.texto}</strong>
-              <p>
-                {m.transacoes.length} transação(ões) — {formatMoeda(m.total)}
-              </p>
-              <ul>
-                {m.transacoes.slice(0, 6).map((t) => (
-                  <li key={t.id}>
-                    <button type="button" onClick={() => onAbrirDetalhe(t)}>
-                      {formatData(t.data_iso, t.data)} — {t.descricao}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {m.transacoes.length > 6 && (
-                <span className="mapa-popup-mais">+ {m.transacoes.length - 6} outra(s)</span>
-              )}
-            </div>
-          )}
-        />
-      ) : (
-        <p className="nova-meta-dica">Buscando as coordenadas dos locais...</p>
-      )}
+      <MapaMultiplo
+        altura={480}
+        marcadores={marcadores}
+        renderPopup={(m) => (
+          <div className="mapa-popup">
+            <strong>{m.texto}</strong>
+            <p>
+              {m.transacoes.length} transação(ões) — {formatMoeda(m.total)}
+            </p>
+            <ul>
+              {m.transacoes.slice(0, 6).map((t) => (
+                <li key={t.id}>
+                  <button type="button" onClick={() => onAbrirDetalhe(t)}>
+                    {formatData(t.data_iso, t.data)} — {t.descricao}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {m.transacoes.length > 6 && (
+              <span className="mapa-popup-mais">+ {m.transacoes.length - 6} outra(s)</span>
+            )}
+          </div>
+        )}
+      />
     </div>
   );
 }

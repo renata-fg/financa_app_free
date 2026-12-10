@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { LocateFixed } from "lucide-react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
@@ -83,6 +84,48 @@ function AjustarEnquadramento({ pontos }) {
   return null;
 }
 
+// Zoom "meia distância" ao centralizar na localização do usuário — nem
+// afastado (visão de país/estado) nem perto demais (nível de rua), dá pra
+// reconhecer a região/cidade ao redor.
+const ZOOM_MINHA_LOCALIZACAO = 12;
+
+// Botão que pede a localização atual do navegador e centraliza o mapa nela.
+function BotaoMinhaLocalizacao() {
+  const mapa = useMap();
+  const [buscando, setBuscando] = useState(false);
+
+  function localizar() {
+    if (!navigator.geolocation) {
+      window.alert("Seu navegador não permite compartilhar a localização.");
+      return;
+    }
+    setBuscando(true);
+    navigator.geolocation.getCurrentPosition(
+      (posicao) => {
+        mapa.setView([posicao.coords.latitude, posicao.coords.longitude], ZOOM_MINHA_LOCALIZACAO);
+        setBuscando(false);
+      },
+      () => {
+        window.alert("Não foi possível obter sua localização.");
+        setBuscando(false);
+      },
+      { enableHighAccuracy: false, timeout: 8000 }
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="mapa-botao-minha-localizacao"
+      onClick={localizar}
+      disabled={buscando}
+      title="Ver minha localização"
+    >
+      <LocateFixed className={`w-4 h-4 ${buscando ? "mapa-botao-localizacao-girando" : ""}`} />
+    </button>
+  );
+}
+
 // Mapa com vários marcadores (um por local), cada um com um popup customizado.
 export function MapaMultiplo({ marcadores, altura = 440, renderPopup }) {
   if (marcadores.length === 0) return null;
@@ -107,6 +150,7 @@ export function MapaMultiplo({ marcadores, altura = 440, renderPopup }) {
         </Marker>
       ))}
       <AjustarEnquadramento pontos={marcadores} />
+      <BotaoMinhaLocalizacao />
     </MapContainer>
   );
 }
