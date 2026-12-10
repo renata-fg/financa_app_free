@@ -1,17 +1,16 @@
+import io
 import json
-import os
-import shutil
-import uuid
 
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
 
 from ..categorias import sugerir_categoria
-from ..database import get_db, UPLOADS_EXTRATOS_DIR
+from ..database import get_db
 from ..models import Extrato, Transacao
 from ..pdf_parser import extrair_texto, extrair_transacoes_extrato
 from ..regras import aplicar_regras
 from ..schemas import ArquivoOut, ArquivoDetalheOut, ArquivoRenomear, RevisaoOut, TransacaoEdicao
+from ..storage import abrir_pdf, remover_pdf, salvar_pdf
 
 router = APIRouter(prefix="/api/extratos", tags=["extratos"])
 
@@ -21,16 +20,12 @@ def enviar_extrato(arquivo: UploadFile = File(...), db: Session = Depends(get_db
     if not arquivo.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Apenas arquivos PDF são aceitos para extratos.")
 
-    nome_unico = f"{uuid.uuid4().hex}_{arquivo.filename}"
-    destino = UPLOADS_EXTRATOS_DIR / nome_unico
-
-    with destino.open("wb") as buffer:
-        shutil.copyfileobj(arquivo.file, buffer)
+    referencia = salvar_pdf("extratos", arquivo.filename, arquivo.file.read())
 
     extrato = Extrato(
         nome_arquivo=arquivo.filename,
         nome_original=arquivo.filename,
-        caminho_arquivo=str(destino),
+        caminho_arquivo=referencia,
         status="recebido",
     )
     db.add(extrato)
@@ -105,7 +100,7 @@ def revisar_extrato(extrato_id: int, db: Session = Depends(get_db)):
         return RevisaoOut(nome_arquivo=extrato.nome_arquivo, status=extrato.status, transacoes=transacoes)
 
     try:
-        texto = extrair_texto(extrato.caminho_arquivo)
+        texto = extrair_texto(io.BytesIO(abrir_pdf(extrato.caminho_arquivo)))
         linhas = extrair_transacoes_extrato(texto)
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(500, f"Não foi possível processar o PDF: {exc}") from exc
@@ -138,7 +133,7 @@ def salvar_transacoes_extrato(
 
     if extrato.texto_extraido is None:
         try:
-            extrato.texto_extraido = extrair_texto(extrato.caminho_arquivo)
+            extrato.texto_extraido = extrair_texto(io.BytesIO(abrir_pdf(extrato.caminho_arquivo)))
         except Exception:  # noqa: BLE001
             pass
 
@@ -192,10 +187,7 @@ def remover_extrato(extrato_id: int, db: Session = Depends(get_db)):
 
     db.query(Transacao).filter(Transacao.extrato_id == extrato_id).delete()
 
-    try:
-        os.remove(extrato.caminho_arquivo)
-    except OSError:
-        pass
+    remover_pdf(extrato.caminho_arquivo)
 
     db.delete(extrato)
     db.commit()

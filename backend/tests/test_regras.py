@@ -107,9 +107,9 @@ def test_revisar_extrato_aplica_regra_na_descricao(client, db_session):
     linha = LinhaTransacao(
         data="10/01/2026", data_iso="2026-01-10", descricao="UBER *TRIP", valor=-25.0
     )
-    with patch("app.routers.extratos.extrair_texto", return_value="texto"), patch(
-        "app.routers.extratos.extrair_transacoes_extrato", return_value=[linha]
-    ):
+    with patch("app.routers.extratos.abrir_pdf", return_value=b""), patch(
+        "app.routers.extratos.extrair_texto", return_value="texto"
+    ), patch("app.routers.extratos.extrair_transacoes_extrato", return_value=[linha]):
         resposta = client.get(f"/api/extratos/{extrato.id}/transacoes")
 
     assert resposta.status_code == 200
