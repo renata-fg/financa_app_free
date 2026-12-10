@@ -1,4 +1,9 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+// Vazio por padrão = chamadas relativas ("/api/..."). Em produção (Vercel),
+// o rewrite em vercel.json encaminha "/api/*" pro serviço do backend no
+// mesmo domínio; em dev, o proxy do Vite (vite.config.js) encaminha pra
+// localhost:8000. VITE_API_URL só precisa ser definida se quiser apontar
+// pra um backend em outro endereço (ex: testar contra um deploy já no ar).
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 async function parseResponse(res) {
   if (!res.ok) {
