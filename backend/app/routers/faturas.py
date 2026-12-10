@@ -1,17 +1,16 @@
+import io
 import json
-import os
-import shutil
-import uuid
 
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
 
 from ..categorias import sugerir_categoria
-from ..database import get_db, UPLOADS_FATURAS_DIR
+from ..database import get_db
 from ..models import Fatura, Transacao
 from ..pdf_parser import extrair_texto, extrair_transacoes_fatura
 from ..regras import aplicar_regras
 from ..schemas import ArquivoOut, ArquivoDetalheOut, ArquivoRenomear, RevisaoOut, TransacaoEdicao
+from ..storage import abrir_pdf, remover_pdf, salvar_pdf
 
 router = APIRouter(prefix="/api/faturas", tags=["faturas"])
 
@@ -21,16 +20,12 @@ def enviar_fatura(arquivo: UploadFile = File(...), db: Session = Depends(get_db)
     if not arquivo.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "Apenas arquivos PDF são aceitos para faturas.")
 
-    nome_unico = f"{uuid.uuid4().hex}_{arquivo.filename}"
-    destino = UPLOADS_FATURAS_DIR / nome_unico
-
-    with destino.open("wb") as buffer:
-        shutil.copyfileobj(arquivo.file, buffer)
+    referencia = salvar_pdf("faturas", arquivo.filename, arquivo.file.read())
 
     fatura = Fatura(
         nome_arquivo=arquivo.filename,
         nome_original=arquivo.filename,
-        caminho_arquivo=str(destino),
+        caminho_arquivo=referencia,
         status="recebido",
     )
     db.add(fatura)
@@ -109,7 +104,7 @@ def revisar_fatura(fatura_id: int, db: Session = Depends(get_db)):
         return RevisaoOut(nome_arquivo=fatura.nome_arquivo, status=fatura.status, transacoes=transacoes)
 
     try:
-        linhas = extrair_transacoes_fatura(fatura.caminho_arquivo)
+        linhas = extrair_transacoes_fatura(io.BytesIO(abrir_pdf(fatura.caminho_arquivo)))
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(500, f"Não foi possível processar o PDF: {exc}") from exc
 
@@ -145,7 +140,7 @@ def salvar_transacoes_fatura(
 
     if fatura.texto_extraido is None:
         try:
-            fatura.texto_extraido = extrair_texto(fatura.caminho_arquivo)
+            fatura.texto_extraido = extrair_texto(io.BytesIO(abrir_pdf(fatura.caminho_arquivo)))
         except Exception:  # noqa: BLE001
             pass
 
@@ -203,10 +198,7 @@ def remover_fatura(fatura_id: int, db: Session = Depends(get_db)):
 
     db.query(Transacao).filter(Transacao.fatura_id == fatura_id).delete()
 
-    try:
-        os.remove(fatura.caminho_arquivo)
-    except OSError:
-        pass
+    remover_pdf(fatura.caminho_arquivo)
 
     db.delete(fatura)
     db.commit()
